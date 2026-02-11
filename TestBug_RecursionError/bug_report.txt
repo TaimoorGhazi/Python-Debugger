@@ -1,0 +1,28 @@
+Bug Report: RecursionError in File Scanner
+
+Error Type: RecursionError
+File: file_scanner.py
+Line: 53
+
+Stack Trace:
+Traceback (most recent call last):
+  File "file_scanner.py", line 114, in <module>
+    main()
+  File "file_scanner.py", line 107, in main
+    paths = flatten_tree(tree)
+  File "file_scanner.py", line 53, in flatten_tree
+    results.extend(flatten_tree(child if "name" in child else node, current))
+  File "file_scanner.py", line 53, in flatten_tree
+    results.extend(flatten_tree(child if "name" in child else node, current))
+  File "file_scanner.py", line 53, in flatten_tree
+    results.extend(flatten_tree(child if "name" in child else node, current))
+  [Previous line repeated 993 more times]
+RecursionError: maximum recursion depth exceeded
+
+Description:
+The file scanner crashes with a RecursionError when flattening a directory tree
+that contains a corrupted entry (missing "name" key). The bug is in flatten_tree:
+when a child node doesn't have a 'name' key, it falls back to passing the PARENT
+node into the recursive call, creating an infinite loop. The fallback logic
+"child if 'name' in child else node" should instead skip or handle the
+malformed child, not recurse on the parent.

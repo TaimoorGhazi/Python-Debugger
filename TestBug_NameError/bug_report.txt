@@ -1,0 +1,28 @@
+Bug Report: NameError in Notification System
+
+Error Type: NameError
+File: notification_system.py
+Line: 24
+
+Stack Trace:
+Traceback (most recent call last):
+  File "notification_system.py", line 92, in <module>
+    main()
+  File "notification_system.py", line 88, in main
+    results = process_all_events(events, user_prefs)
+  File "notification_system.py", line 73, in process_all_events
+    result = process_event(event, user_prefs)
+  File "notification_system.py", line 61, in process_event
+    channel = get_notification_channel(user_prefs, event_type)
+  File "notification_system.py", line 24, in get_notification_channel
+    return channel
+NameError: name 'channel' is not defined
+
+Description:
+The notification system crashes when processing a "warning" event where
+the user has sms_enabled set to False. In get_notification_channel, the
+"warning" branch only assigns the channel variable when sms_enabled is True.
+When sms_enabled is False, execution falls through without assigning channel,
+so the return statement at the end references an undefined variable. The fix
+should ensure channel is always assigned a value regardless of the code path
+taken — for example, default to "email" when no other channel is selected.

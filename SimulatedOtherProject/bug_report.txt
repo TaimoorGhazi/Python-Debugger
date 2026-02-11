@@ -1,0 +1,30 @@
+Bug Report: ZeroDivisionError in Web Scraper
+
+Error Type: ZeroDivisionError
+File: web_scraper.py
+Line: 18
+
+Stack Trace:
+Traceback (most recent call last):
+  File "D:\Code\Resume_Projects\AAI\VS_Proj_1\SimulatedOtherProject\web_scraper.py", line 35, in <module>
+    main()
+  File "D:\Code\Resume_Projects\AAI\VS_Proj_1\SimulatedOtherProject\web_scraper.py", line 32, in main
+    count, avg = count_links(links)
+  File "D:\Code\Resume_Projects\AAI\VS_Proj_1\SimulatedOtherProject\web_scraper.py", line 18, in count_links
+    average_length = sum(len(link.get('href', '')) for link in links) / total
+ZeroDivisionError: division by zero
+
+Description:
+The web scraper crashes when processing a webpage with no links. The count_links
+function attempts to calculate an average but doesn't handle the case when the
+links list is empty, resulting in division by zero.
+
+Expected Behavior:
+Should handle empty link lists gracefully, either by returning 0 or raising a
+meaningful error.
+
+Reproduction Steps:
+1. Visit a page with no links
+2. The scraper filters links but results in empty list
+3. count_links() is called with empty list
+4. Division by zero error occurs when calculating average

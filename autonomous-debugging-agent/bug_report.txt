@@ -1,0 +1,26 @@
+Bug Report: ZeroDivisionError in Data Processing Script
+
+Error Type: ZeroDivisionError
+File: buggy_example.py
+Line: 9
+
+Stack Trace:
+Traceback (most recent call last):
+  File "D:\Code\Resume_Projects\AAI\VS_Proj_1\autonomous-debugging-agent\buggy_example.py", line 26, in <module>
+    output = process_data(test_data)
+  File "D:\Code\Resume_Projects\AAI\VS_Proj_1\autonomous-debugging-agent\buggy_example.py", line 17, in process_data
+    avg = calculate_average(item)
+  File "D:\Code\Resume_Projects\AAI\VS_Proj_1\autonomous-debugging-agent\buggy_example.py", line 9, in calculate_average
+    return total / count
+ZeroDivisionError: division by zero
+
+Description:
+The application crashes when processing a dataset that contains an empty list. The calculate_average function does not handle the case when the input list is empty, resulting in division by zero.
+
+Expected Behavior:
+The application should handle empty lists gracefully, either by skipping them or returning a default value.
+
+Reproduction Steps:
+1. Run buggy_example.py
+2. The script processes test_data which includes an empty list []
+3. Error occurs when trying to calculate average of empty list

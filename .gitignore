@@ -1,0 +1,64 @@
+# ===========================
+# Python
+# ===========================
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# ===========================
+# Virtual Environments
+# ===========================
+.venv/
+venv/
+env/
+
+# ===========================
+# Environment / Secrets
+# ===========================
+.env
+
+# ===========================
+# IDE / Editor
+# ===========================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ===========================
+# Testing / Caching
+# ===========================
+.pytest_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# ===========================
+# MLflow
+# ===========================
+mlruns/
+metrics/
+experiments/
+
+# ===========================
+# Session / Dev Notes (not part of the project)
+# ===========================
+PLAN.md
+SESSION_SUMMARY.md
+USAGE_EXAMPLE.md
+.claude/
+
+# ===========================
+# Agent-internal dev docs & batch files
+# ===========================
+autonomous-debugging-agent/HANDOFF.md
+autonomous-debugging-agent/CODEBASE_DEEP_DIVE.md
+autonomous-debugging-agent/DOCUMENTATION.md
+autonomous-debugging-agent/INSTALLATION.md
+autonomous-debugging-agent/INTERVIEW_PREP.md
+autonomous-debugging-agent/SYNTAX_VALIDATOR.md
+autonomous-debugging-agent/debug-agent.bat
+autonomous-debugging-agent/debug-agent-shortcut.bat

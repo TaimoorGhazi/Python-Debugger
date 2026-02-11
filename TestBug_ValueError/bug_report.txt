@@ -1,0 +1,26 @@
+Bug Report: ValueError in CSV Parser
+
+Error Type: ValueError
+File: csv_parser.py
+Line: 65
+
+Stack Trace:
+Traceback (most recent call last):
+  File "csv_parser.py", line 113, in <module>
+    main()
+  File "csv_parser.py", line 115, in main
+    result = parse_csv(csv_text)
+  File "csv_parser.py", line 87, in parse_csv
+    typed_rows = [convert_row(row, types) for row in raw_rows]
+  File "csv_parser.py", line 87, in <listcomp>
+    typed_rows = [convert_row(row, types) for row in raw_rows]
+  File "csv_parser.py", line 65, in convert_row
+    converted.append(int(value))
+ValueError: invalid literal for int() with base 10: ''
+
+Description:
+The CSV parser crashes when processing data that contains empty cells.
+The detect_column_types function correctly identifies 'age' as an int column
+by testing non-empty samples. However, convert_row tries to call int('') on
+Charlie's missing age value, which raises a ValueError. The conversion
+function needs to handle empty strings and missing data gracefully.

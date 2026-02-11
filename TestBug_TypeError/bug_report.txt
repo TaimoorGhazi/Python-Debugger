@@ -1,0 +1,24 @@
+Bug Report: TypeError in Math Utilities
+
+Error Type: TypeError
+File: math_utils.py
+Line: 33
+
+Stack Trace:
+Traceback (most recent call last):
+  File "math_utils.py", line 80, in <module>
+    main()
+  File "math_utils.py", line 77, in main
+    results = analyze_dataset(dataset)
+  File "math_utils.py", line 65, in analyze_dataset
+    avg = weighted_average(data)
+  File "math_utils.py", line 33, in weighted_average
+    total_weight = sum(weights)
+TypeError: 'NoneType' object is not iterable
+
+Description:
+The math utility library crashes when running analyze_dataset. The function
+calls weighted_average(data) without providing a weights argument, so weights
+defaults to None. The function body then tries to call sum(None) which raises
+a TypeError. The function docstring says it should compute a simple average
+when weights is None, but this case is never handled.

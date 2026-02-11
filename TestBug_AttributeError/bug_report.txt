@@ -1,0 +1,22 @@
+Bug Report: AttributeError in User Authentication
+
+Error Type: AttributeError
+File: user_auth.py
+Line: 52
+
+Stack Trace:
+Traceback (most recent call last):
+  File "user_auth.py", line 87, in <module>
+    main()
+  File "user_auth.py", line 85, in main
+    result = authenticate(db, "bob", "password456")
+  File "user_auth.py", line 52, in authenticate
+    if user.check_password(password):
+AttributeError: 'NoneType' object has no attribute 'check_password'
+
+Description:
+The authentication system crashes when trying to log in a user that doesn't
+exist in the database. The find_user method correctly returns None for
+non-existent users, but the authenticate function doesn't check for None
+before calling .check_password() on the result. Same issue exists in
+get_user_profile function.

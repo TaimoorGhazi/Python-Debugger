@@ -1,0 +1,27 @@
+Bug Report: StopIteration in Pipeline Processor
+
+Error Type: StopIteration
+File: pipeline_processor.py
+Line: 43
+
+Stack Trace:
+Traceback (most recent call last):
+  File "pipeline_processor.py", line 95, in <module>
+    main()
+  File "pipeline_processor.py", line 93, in main
+    result = process_pipeline(raw_data)
+  File "pipeline_processor.py", line 76, in process_pipeline
+    priority_record = get_first_match(records, "urgent")
+  File "pipeline_processor.py", line 43, in get_first_match
+    first = next(filtered)
+StopIteration
+
+Description:
+The data pipeline crashes when processing records because process_pipeline
+calls get_first_match(records, "urgent") looking for a record with category
+"urgent". However, the input data only contains "sales", "support", and
+"billing" categories — there are no "urgent" records. Inside get_first_match,
+next() is called on the filtered generator without a default value, so when
+the generator is exhausted without yielding any items, Python raises
+StopIteration. The fix should provide a default to next() or handle the
+case where no matching record exists.

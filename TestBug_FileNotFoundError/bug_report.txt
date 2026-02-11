@@ -1,0 +1,26 @@
+Bug Report: FileNotFoundError in Report Generator
+
+Error Type: FileNotFoundError
+File: report_generator.py
+Line: 15
+
+Stack Trace:
+Traceback (most recent call last):
+  File "report_generator.py", line 97, in <module>
+    main()
+  File "report_generator.py", line 94, in main
+    report = generate_report()
+  File "report_generator.py", line 84, in generate_report
+    records = read_sales_data(sales_file)
+  File "report_generator.py", line 15, in read_sales_data
+    with open(filename, "r") as f:
+FileNotFoundError: [Errno 2] No such file or directory: 'data/sales_2024.csv'
+
+Description:
+The report generator crashes immediately when run. The generate_report
+function builds a file path using os.path.join(data_dir, "sales_2024.csv")
+where data_dir defaults to "data". But the function never checks if the
+file actually exists before trying to open it. The read_sales_data function
+calls open() directly with no existence check or error handling, causing a
+FileNotFoundError. The fix should check if the file exists and raise a
+clear error message, or handle the missing file gracefully.

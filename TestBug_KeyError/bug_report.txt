@@ -1,0 +1,24 @@
+Bug Report: KeyError in Config Manager
+
+Error Type: KeyError
+File: config_manager.py
+Line: 53
+
+Stack Trace:
+Traceback (most recent call last):
+  File "config_manager.py", line 91, in <module>
+    main()
+  File "config_manager.py", line 88, in main
+    result = initialize_app()
+  File "config_manager.py", line 79, in initialize_app
+    db_url = get_database_url(config)
+  File "config_manager.py", line 53, in get_database_url
+    return f"postgresql://{db['username']}:{db['password']}@{db['host']}:{db['port']}/mydb"
+KeyError: 'username'
+
+Description:
+The application crashes on startup when trying to build the database URL.
+The get_database_url function assumes the config contains 'username' and
+'password' keys under 'database', but the DEFAULT_CONFIG only defines
+'host' and 'port'. When no config file is provided to override defaults,
+these keys are missing and a KeyError is raised.

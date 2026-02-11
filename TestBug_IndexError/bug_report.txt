@@ -1,0 +1,24 @@
+Bug Report: IndexError in Data Processor
+
+Error Type: IndexError
+File: data_processor.py
+Line: 34
+
+Stack Trace:
+Traceback (most recent call last):
+  File "data_processor.py", line 82, in <module>
+    main()
+  File "data_processor.py", line 79, in main
+    report = generate_report(data)
+  File "data_processor.py", line 59, in generate_report
+    anomalies = find_anomalies(data)
+  File "data_processor.py", line 34, in find_anomalies
+    window = [data[j]["value"] for j in range(i, i + window_size)]
+IndexError: list index out of range
+
+Description:
+The anomaly detection pipeline crashes when processing sensor data.
+The find_anomalies function uses a sliding window of size 5, but when iterating
+near the end of the data list, the window extends past the list boundary.
+For example, with 7 data points and window_size=5, index i=3 tries to access
+indices 3,4,5,6,7 but index 7 doesn't exist.
